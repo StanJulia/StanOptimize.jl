@@ -55,6 +55,8 @@ function read_optimize(m::OptimizeModel)
         for i in 1:m.iter
           line = Unicode.normalize(readline(instream), newline2lf=true)
           flds = Float64[]
+          # cmdstan >= 2.36 appends comment lines (e.g. termination status)
+          startswith(strip(line), "#") && (eof(instream) ? (close(instream); break) : continue)
           if eof(instream) && length(line) < 2
             close(instream)
             break
