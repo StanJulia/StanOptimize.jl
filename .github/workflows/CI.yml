@@ -34,14 +34,14 @@ jobs:
         arch:
           - x64
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set CMDSTAN
         run: echo "CMDSTAN=$HOME/cmdstan-${CMDSTAN_VERSION}/" >> "$GITHUB_ENV"
 
       - name: Cache CmdStan build
         id: cache-cmdstan
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/cmdstan-${{ env.CMDSTAN_VERSION }}
           key: ${{ runner.os }}-${{ runner.arch }}-cmdstan-${{ env.CMDSTAN_VERSION }}
