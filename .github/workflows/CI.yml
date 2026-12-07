@@ -27,7 +27,7 @@ jobs:
       fail-fast: false
       matrix:
         version:
-          - '1.10'
+          - 'lts'
           - '1'
         os:
           - ubuntu-latest
@@ -55,17 +55,17 @@ jobs:
           echo "STAN_THREADS=true" > "cmdstan-${CMDSTAN_VERSION}/make/local"
           make -j"$(nproc)" -C "$CMDSTAN" build
 
-      - uses: julia-actions/setup-julia@v2
+      - uses: julia-actions/setup-julia@v3
         with:
           version: ${{ matrix.version }}
           arch: ${{ matrix.arch }}
-      - uses: julia-actions/cache@v2
+      - uses: julia-actions/cache@v3
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
 
       - uses: julia-actions/julia-processcoverage@v1
         if: matrix.version == '1'
-      - uses: codecov/codecov-action@v5
+      - uses: codecov/codecov-action@v7
         if: matrix.version == '1'
         with:
           files: lcov.info
