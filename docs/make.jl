@@ -10,4 +10,6 @@ makedocs(
 
 deploydocs(
     repo = "github.com/StanJulia/StanOptimize.jl.git",
+    devbranch = "master",
+    push_preview = true,
 )
