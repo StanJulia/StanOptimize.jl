@@ -1,6 +1,6 @@
 name = "StanOptimize"
 uuid = "fbd8da12-e93d-5a64-9231-612a0707ab99"
-version = "4.6.0"
+version = "4.6.1"
 authors = ["Rob J Goedman <goedman@mac.com>"]
 
 [deps]
