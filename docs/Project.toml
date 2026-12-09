@@ -2,8 +2,9 @@
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 StanOptimize = "fbd8da12-e93d-5a64-9231-612a0707ab99"
 
-[sources]
-StanOptimize = {path = ".."}
+[sources.StanOptimize]
+path = ".."
 
 [compat]
 Documenter = "1"
+StanOptimize = "4"
